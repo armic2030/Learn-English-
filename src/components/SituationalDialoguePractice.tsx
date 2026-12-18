@@ -18,6 +18,7 @@ import {
 import { SITUATIONAL_DIALOGUES, SituationalDialogueItem } from '../data/situationalDialoguesData';
 import { soundEffects, speakBilingual } from '../utils/audioUtils';
 import { motion, AnimatePresence } from 'framer-motion';
+import speakingDialogueImg from '../assets/images/speaking_dialogue_stage_1793300336242.jpg';
 
 interface SituationalDialoguePracticeProps {
   onEarnXP?: (amount: number) => void;
@@ -149,7 +150,7 @@ export const SituationalDialoguePractice: React.FC<SituationalDialoguePracticePr
       {/* Header Banner */}
       <div className="relative rounded-3xl p-6 sm:p-8 text-white shadow-xl overflow-hidden bg-slate-950">
         <img
-          src="/src/assets/images/speaking_dialogue_stage_1793300336242.jpg"
+          src={speakingDialogueImg}
           alt="English Dialogues"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-25 scale-105"
           referrerPolicy="no-referrer"

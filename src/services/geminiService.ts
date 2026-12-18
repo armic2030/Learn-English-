@@ -28,6 +28,11 @@ export interface WritingEvaluationResult {
   xpAwarded: number;
 }
 
+function isJsonResponse(res: Response): boolean {
+  const ct = res.headers.get('content-type') || '';
+  return res.ok && ct.includes('application/json');
+}
+
 export async function sendChatMessage(
   message: string,
   history: Array<{ role: 'user' | 'assistant'; content: string }>,
@@ -41,8 +46,8 @@ export async function sendChatMessage(
       body: JSON.stringify({ message, history, unitTitle, grammarFocus }),
     });
 
-    if (!res.ok) {
-      throw new Error(`Server returned ${res.status}`);
+    if (!isJsonResponse(res)) {
+      throw new Error(`API unavailable (${res.status})`);
     }
 
     return await res.json();
@@ -69,8 +74,8 @@ export async function evaluatePronunciation(
       body: JSON.stringify({ targetText, spokenText, unitTitle }),
     });
 
-    if (!res.ok) {
-      throw new Error(`Server returned ${res.status}`);
+    if (!isJsonResponse(res)) {
+      throw new Error(`API unavailable (${res.status})`);
     }
 
     return await res.json();
@@ -105,8 +110,8 @@ export async function evaluateWriting(
       body: JSON.stringify({ promptText, studentSubmission, targetGrammar, unitTitle }),
     });
 
-    if (!res.ok) {
-      throw new Error(`Server returned ${res.status}`);
+    if (!isJsonResponse(res)) {
+      throw new Error(`API unavailable (${res.status})`);
     }
 
     return await res.json();
@@ -135,6 +140,7 @@ export interface GeminiTTSResponse {
 // In-memory cache for fast instant playback of repeated phrases
 const ttsAudioCache = new Map<string, string>();
 let isQuotaExceeded = false;
+let isTtsApiUnavailable = false;
 
 export function isGeminiTTSQuotaExceeded(): boolean {
   return isQuotaExceeded;
@@ -145,7 +151,7 @@ export async function fetchGeminiSpeech(
   voice: GeminiVoiceName = 'Kore'
 ): Promise<string | null> {
   const clean = text.trim();
-  if (!clean) return null;
+  if (!clean || isTtsApiUnavailable) return null;
 
   const cacheKey = `${voice}:${clean.toLowerCase()}`;
   if (ttsAudioCache.has(cacheKey)) {
@@ -167,7 +173,12 @@ export async function fetchGeminiSpeech(
       return null;
     }
 
-    if (!res.ok) {
+    // On static hosts (e.g. GitHub Pages), /api/gemini/tts returns 404/405 HTML.
+    // Remember this so subsequent clicks play browser speech immediately without network delays.
+    if (res.status === 404 || res.status === 405 || !isJsonResponse(res)) {
+      if (res.status === 404 || res.status === 405) {
+        isTtsApiUnavailable = true;
+      }
       return null;
     }
 

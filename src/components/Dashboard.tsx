@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { UserProgress, UnitData, BadgeInfo, StudentRecord } from '../types';
 import { BADGES } from '../data/curriculumData';
+import trophyShowcaseImg from '../assets/images/trophy_champion_showcase_1793300336905.jpg';
 
 interface DashboardProps {
   progress: UserProgress;
@@ -163,7 +164,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="flex items-center gap-5">
             <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 shadow-lg border-2 border-amber-400/80 bg-slate-900">
               <img
-                src="/src/assets/images/trophy_champion_showcase_1793300336905.jpg"
+                src={trophyShowcaseImg}
                 alt="Champion Trophy"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"

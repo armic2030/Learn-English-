@@ -20,6 +20,11 @@ import {
 import { UnitData, UserProgress } from '../types';
 import { soundEffects } from '../utils/audioUtils';
 import { motion, AnimatePresence } from 'framer-motion';
+import heroBannerImg from '../assets/images/hero_supergoal_english_hub_1793300335316.jpg';
+import smartTeacherAvatarImg from '../assets/images/smart_teacher_avatar_1793300336520.jpg';
+import grammarBuilderImg from '../assets/images/grammar_sentence_builder_1793300337185.jpg';
+import speakingDialogueImg from '../assets/images/speaking_dialogue_stage_1793300336242.jpg';
+import trophyShowcaseImg from '../assets/images/trophy_champion_showcase_1793300336905.jpg';
 
 interface UnitRoadmapProps {
   units: UnitData[];
@@ -158,7 +163,7 @@ export const UnitRoadmap: React.FC<UnitRoadmapProps> = ({
         {/* Banner with Rich Educational Illustration Backdrop */}
         <div className="relative p-6 sm:p-10 text-white overflow-hidden bg-slate-950">
           <img
-            src="/src/assets/images/hero_supergoal_english_hub_1793300335316.jpg"
+            src={heroBannerImg}
             alt="Super Goal English Campus"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105"
             referrerPolicy="no-referrer"
@@ -281,7 +286,7 @@ export const UnitRoadmap: React.FC<UnitRoadmapProps> = ({
               <div className="flex items-center gap-5">
                 <div className="relative shrink-0">
                   <img
-                    src="/src/assets/images/smart_teacher_avatar_1793300336520.jpg"
+                    src={smartTeacherAvatarImg}
                     alt="المعلم الذكي - Smart Teacher"
                     className="w-20 h-20 rounded-2xl object-cover object-top border-2 border-amber-400/80 shadow-md group-hover:scale-105 transition-transform"
                     referrerPolicy="no-referrer"
@@ -365,7 +370,7 @@ export const UnitRoadmap: React.FC<UnitRoadmapProps> = ({
               <div className="space-y-3">
                 <div className="relative h-28 rounded-xl overflow-hidden bg-amber-50">
                   <img
-                    src="/src/assets/images/grammar_sentence_builder_1793300337185.jpg"
+                    src={grammarBuilderImg}
                     alt="Sentence Builder"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     referrerPolicy="no-referrer"
@@ -402,7 +407,7 @@ export const UnitRoadmap: React.FC<UnitRoadmapProps> = ({
               <div className="space-y-3">
                 <div className="relative h-28 rounded-xl overflow-hidden bg-indigo-50">
                   <img
-                    src="/src/assets/images/speaking_dialogue_stage_1793300336242.jpg"
+                    src={speakingDialogueImg}
                     alt="Situational Dialogues"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     referrerPolicy="no-referrer"
@@ -568,7 +573,7 @@ export const UnitRoadmap: React.FC<UnitRoadmapProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="relative w-14 h-14 rounded-2xl overflow-hidden shadow-xs border border-amber-300">
                     <img
-                      src="/src/assets/images/trophy_champion_showcase_1793300336905.jpg"
+                      src={trophyShowcaseImg}
                       alt="Mastery Quiz Trophy"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform"
                       referrerPolicy="no-referrer"

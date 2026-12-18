@@ -38,6 +38,7 @@ import confetti from 'canvas-confetti';
 import { PresentSimpleMasteryGuide } from './PresentSimpleMasteryGuide';
 import { GrammarMasterIndex } from './GrammarMasterIndex';
 import { COMPREHENSIVE_GRAMMAR_INDEX } from '../data/comprehensiveGrammarIndex';
+import smartTeacherAvatarImg from '../assets/images/smart_teacher_avatar_1793300336520.jpg';
 
 interface DrillItem {
   id: string;
@@ -469,6 +470,11 @@ export const SmartTeacher: React.FC<SmartTeacherProps> = ({
         }),
       });
 
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error(`API unavailable (${res.status})`);
+      }
+
       const data = await res.json();
       setAiTeacherResponse(data);
       if (soundEnabled) soundEffects.playSuccess();
@@ -543,7 +549,7 @@ export const SmartTeacher: React.FC<SmartTeacherProps> = ({
             {/* Animated Teacher Avatar */}
             <div className="relative shrink-0">
               <img
-                src="/src/assets/images/smart_teacher_avatar_1793300336520.jpg"
+                src={smartTeacherAvatarImg}
                 alt="المعلم الذكي - Smart Teacher"
                 className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-xl"
                 referrerPolicy="no-referrer"

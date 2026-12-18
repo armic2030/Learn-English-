@@ -14,6 +14,7 @@ import { ScrambledSentenceGame, UnitData } from '../types';
 import { soundEffects, speakEnglish, playEncouragingVoice } from '../utils/audioUtils';
 import confetti from 'canvas-confetti';
 import { motion, AnimatePresence } from 'framer-motion';
+import grammarBuilderImg from '../assets/images/grammar_sentence_builder_1793300337185.jpg';
 
 interface SentenceBuilderGameProps {
   games: ScrambledSentenceGame[];
@@ -125,7 +126,7 @@ export const SentenceBuilderGame: React.FC<SentenceBuilderGameProps> = ({
       {/* Header card with 3D Word Blocks Artwork */}
       <div className="relative rounded-2xl p-6 text-white shadow-md overflow-hidden bg-slate-950 border border-amber-900/40">
         <img
-          src="/src/assets/images/grammar_sentence_builder_1793300337185.jpg"
+          src={grammarBuilderImg}
           alt="Sentence Blocks"
           className="absolute inset-0 w-full h-full object-cover opacity-25 scale-105"
           referrerPolicy="no-referrer"
