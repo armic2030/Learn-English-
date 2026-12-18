@@ -1,0 +1,6 @@
+{
+  "name": "SuperGoal English Learning & Games Hub",
+  "description": "منصة تعليمية تفاعلية للغة الإنجليزية تدعم منهج Super Goal - By Ahmed Radwan - مع المعلم الذكي ومحادثة صوتية وألعاب تفاعلية للمهارات الأربعة.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
